@@ -11,6 +11,7 @@ import org.example.nexuspay.entity.PaymentStatus;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Currency;
 
@@ -24,8 +25,8 @@ public class PaymentDto {
 
     private Long id;
     private Long merchant_id;
-    private Double amount;
-    private Currency currency;
+    private BigDecimal amount;
+    private String currency;
     private PaymentStatus status;
     private String provider;
     private String provider_reference;

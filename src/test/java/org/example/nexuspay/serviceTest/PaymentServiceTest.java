@@ -25,10 +25,7 @@ public class PaymentServiceTest {
     @BeforeEach
     public void createPayment(){
 
-        paymentDto = PaymentDto.builder()
-                .id(1L)
-                .
-                .build()
+
     }
 
 

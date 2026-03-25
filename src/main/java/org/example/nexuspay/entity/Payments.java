@@ -1,13 +1,11 @@
 package org.example.nexuspay.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Currency;
 
@@ -23,14 +21,17 @@ public class Payments {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long merchant_id;
-    private Double amount;
-    private Currency currency;
+    private BigDecimal amount;
+    private String currency;
+    @Enumerated(EnumType.STRING)
     private PaymentStatus status;
     private String provider;
-    private String provider_reference;
+    private String providerReference;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "merchant_id", nullable = false)
+    private Merchant merchant;
     @CreationTimestamp
-    private LocalDateTime created_at;
+    private LocalDateTime createdAt;
     @UpdateTimestamp
-    private LocalDateTime update_at;
+    private LocalDateTime updateAt;
 }

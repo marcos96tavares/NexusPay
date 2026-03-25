@@ -10,14 +10,14 @@ public class EntityMapper {
     public static Payments dtoToPayments(PaymentDto paymentDto){
 
         return Payments.builder()
-                .merchant_id(paymentDto.getMerchant_id())
+                .merchantId(paymentDto.getMerchant_id())
                 .amount(paymentDto.getAmount())
                 .currency(paymentDto.getCurrency())
                 .status(paymentDto.getStatus())
                 .provider(paymentDto.getProvider())
-                .provider_reference(paymentDto.getProvider_reference())
-                .created_at(paymentDto.getCreated_at())
-                .update_at(paymentDto.getUpdate_at())
+                .providerReference(paymentDto.getProvider_reference())
+                .createdAt(paymentDto.getCreated_at())
+                .updateAt(paymentDto.getUpdate_at())
                 .build();
 
     }
@@ -31,9 +31,9 @@ public class EntityMapper {
                 .currency(payments.getCurrency())
                 .status(payments.getStatus())
                 .provider(payments.getProvider())
-                .provider_reference(payments.getProvider_reference())
-                .created_at(payments.getCreated_at())
-                .update_at(payments.getUpdate_at())
+                .provider_reference(payments.getProviderReference())
+                .created_at(payments.getCreatedAt())
+                .update_at(payments.getUpdateAt())
                 .build();
     }
 }
